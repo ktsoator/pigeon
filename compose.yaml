@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:19.0
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: msgmate
+      POSTGRES_PASSWORD: ${MSGMATE_POSTGRES_PASSWORD:?Set MSGMATE_POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: msgmate_lab
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  nats:
+    image: nats:2.15.4
+    command: ["-js", "-sd", "/data"]
+    ports:
+      - "127.0.0.1:${MSGMATE_NATS_PORT:-4222}:4222"
+    volumes:
+      - nats_data:/data
+
+volumes:
+  postgres_data:
+  nats_data:
