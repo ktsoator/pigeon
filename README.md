@@ -1,6 +1,12 @@
 # pigeon
 A system for delivering push notifications.
 
+## Message delivery flow
+
+This example follows a message from submission through a successful simulated delivery.
+
+![Message delivery sequence through the API, PostgreSQL, Outbox, JetStream, and Worker](docs/images/message-delivery-flow.png)
+
 ## Run locally
 
 Install Go 1.27.5 or later and Docker with Compose. Run these commands from the project root.
